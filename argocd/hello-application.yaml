@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello
+  namespace: argocd            # Application objects live in the argocd namespace
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/srk8821/gitops-k8s-platform.git
+    targetRevision: main
+    path: apps/hello           # ArgoCD reconciles everything under this folder
+
+  destination:
+    server: https://kubernetes.default.svc   # the local cluster
+    namespace: hello
+
+  syncPolicy:
+    automated:
+      prune: true              # delete cluster resources when removed from Git
+      selfHeal: true           # revert manual kubectl drift back to Git's state
+    syncOptions:
+      - CreateNamespace=true   # belt-and-suspenders; namespace.yaml also declares it

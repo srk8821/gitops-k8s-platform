@@ -1,0 +1,27 @@
+# Kubeconfig / cluster credentials — must never be committed
+kubeconfig
+*.kubeconfig
+kube-config
+.kube/
+
+# Secrets must never be committed — they live in Vault, injected at runtime
+.env
+*.env
+*secret*.local.yaml
+*secret*.local.yml
+secrets.yaml
+secrets.yml
+
+# Helm build artifacts (if a chart is added later)
+charts/
+*.tgz
+
+# Kustomize rendered output
+kustomize-build.yaml
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
